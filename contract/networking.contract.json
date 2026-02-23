@@ -1,0 +1,32 @@
+{
+  "module_name": "tf-mod-networking",
+  "description": "Shared Terraform networking module for Azure virtual network and subnet provisioning.",
+  "supported_versions": ["v1.0.0", "v2.0.0"],
+  "outputs": {
+    "v1.0.0": {
+      "vnet_id": {
+        "type": "string",
+        "description": "The ID of the virtual network"
+      },
+      "subnet_ids": {
+        "type": "list(string)",
+        "description": "List of subnet IDs"
+      }
+    },
+    "v2.0.0": {
+      "vnet_id": {
+        "type": "string",
+        "description": "The ID of the virtual network"
+      },
+      "private_subnet_ids": {
+        "type": "list(string)",
+        "description": "List of private subnet IDs (renamed from subnet_ids in v1)"
+      }
+    }
+  },
+  "breaking_changes": {
+    "v2.0.0": [
+      "Output `subnet_ids` has been renamed to `private_subnet_ids`. Consumers referencing `module.networking.subnet_ids` must update to `module.networking.private_subnet_ids`."
+    ]
+  }
+}
