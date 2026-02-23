@@ -3,7 +3,7 @@ output "vnet_id" {
   value       = local.vnet_id
 }
 
-output "subnet_ids" {
-  description = "List of subnet IDs"
-  value       = local.subnet_ids
+output "private_subnet_ids" {
+  description = "List of private subnet IDs (renamed from subnet_ids in v1)"
+  value       = local.private_subnet_ids
 }
